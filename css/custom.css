@@ -96,6 +96,17 @@
     color: #978667;
 }
 
+.included-service {
+    margin-top: 1rem;
+    padding-left: 1rem;
+    border-left: 3px solid #b39a6f;
+}
+
+.included-service strong {
+    display: block;
+    color: #735a33;
+}
+
 .room-gallery-section .title {
     margin-bottom: 45px;
 }
@@ -175,6 +186,71 @@
 
 .pinned-image.is-visible .pinned_over_content {
     opacity: 1;
+}
+
+.villa-wellness {
+    height: auto;
+    min-height: 75vh;
+    align-items: center;
+}
+
+.villa-wellness img {
+    filter: brightness(0.55);
+}
+
+.villa-wellness .pinned_over_content {
+    position: relative;
+    inset: auto;
+    transform: none;
+    padding-block: 3rem;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.villa-wellness h2 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.villa-wellness p {
+    max-width: 32rem;
+    margin: 0 auto;
+    font-size: 1.125rem;
+    text-shadow: 0 1px 5px #000;
+}
+
+.villa-wellness strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #f5dba9;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.villa-wellness strong::before {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: 1.25rem auto;
+    background: currentColor;
+}
+
+@media (max-height: 420px) and (orientation: landscape) {
+    .villa-wellness .pinned_over_content {
+        padding-block: 4.75rem 1rem;
+    }
+
+    .villa-wellness h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0;
+    }
+
+    .villa-wellness strong::before {
+        margin-block: 0.5rem;
+    }
+
+    .villa-wellness p {
+        font-size: 1rem;
+    }
 }
 
 .hero.jarallax {
