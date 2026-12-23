@@ -212,6 +212,7 @@ a.btn,
 a.btn:hover,
 .btn:hover {
   background-color: #4b514d;
+  color: #ffffff
 }
 a.btn.outline,
 .btn.outline {
