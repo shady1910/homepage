@@ -51,11 +51,6 @@
     color: #66584b;
 }
 
-.availability-calendar .flatpickr-day.departure-only {
-    text-decoration: none;
-    border-bottom: 3px solid #978667;
-}
-
 .availability-calendar .flatpickr-day.selected,
 .availability-calendar .flatpickr-day.startRange,
 .availability-calendar .flatpickr-day.endRange,
@@ -70,7 +65,9 @@
 .availability-calendar .flatpickr-day.inRange {
     background: #e2e9e7;
     border-color: #e2e9e7;
-    box-shadow: -5px 0 0 #e2e9e7, 5px 0 0 #e2e9e7;
+    box-shadow:
+        -5px 0 0 #e2e9e7,
+        5px 0 0 #e2e9e7;
 }
 
 .calendar-legend {
@@ -105,6 +102,7 @@
 
 .availability-calendar button:disabled,
 .availability-calendar input:disabled {
+    display: none;
     opacity: 0.6;
     cursor: not-allowed;
 }

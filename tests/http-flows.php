@@ -75,8 +75,8 @@ try {
     $store->initialize();
     $id = $store->add('2098-09-20', '2098-09-27');
     $fields = ['name' => 'Test', 'lastname' => 'Guest', 'arrival' => '2098-09-21', 'departure' => '2098-09-24', 'number_adult' => '2', 'number_kids' => '0', 'email' => 'guest@example.test', 'phone' => '+49 123', 'message' => 'Fixture inquiry', 'privacy' => '1', 'website' => ''];
-    $r = $request('send.php', 'POST', $fields);
-    verify($r['status'] === 409 && json_decode($r['body'], true)['success'] === false && !$r['mailer_loaded'], 'H: manipulated occupied range: 409, no PHPMailer/autoload');
+    $r = $request('send.php', 'POST', array_replace($fields, ['arrival' => '2098-09-27', 'departure' => '2098-09-30']));
+    verify($r['status'] === 409 && json_decode($r['body'], true)['success'] === false && !$r['mailer_loaded'], 'H: arrival on blocked departure day: 409, no PHPMailer/autoload');
     foreach ([['arrival' => '2000-01-01', 'departure' => '2000-01-03'], ['arrival' => '2098-02-30'], ['arrival' => ['2098-09-20']], ['departure' => '2098-09-20'], ['email' => "guest@example.test\r\nBcc:x"], ['name' => "Test\r\nBcc:x"]] as $change) {
         $r = $request('send.php', 'POST', array_replace($fields, $change));
         verify($r['status'] === 422 && !$r['mailer_loaded'], 'date/input/header validation, no mail');
@@ -111,7 +111,9 @@ try {
     $r = $request('admin/index.php', 'POST', $add, $sid); verify($r['status'] === 303 && count($store->read()) === 1, 'admin add');
     $r = $request('admin/index.php', 'POST', $add, $sid); verify($r['status'] === 409 && count($store->read()) === 1, 'I: admin overlap rejected');
     $r = $request('admin/index.php', 'POST', array_replace($add, ['from' => '2098-10-08', 'to' => '2098-10-15']), $sid);
-    verify($r['status'] === 303 && count($store->read()) === 2, 'J: admin adjacent dates accepted');
+    verify($r['status'] === 409 && count($store->read()) === 1, 'J: admin same-day changeover rejected');
+    $r = $request('admin/index.php', 'POST', array_replace($add, ['from' => '2098-10-09', 'to' => '2098-10-15']), $sid);
+    verify($r['status'] === 303 && count($store->read()) === 2, 'J: admin next-day arrival accepted');
     $r = $request('admin/index.php', 'POST', ['action' => 'delete', 'csrf' => $csrf, 'id' => '../../private/config.php'], $sid);
     verify($r['status'] === 422 && count($store->read()) === 2, 'admin manipulated ID rejected');
     $r = $request('admin/index.php', 'GET', ['action' => 'delete', 'id' => $store->read()[0]['id']], $sid);

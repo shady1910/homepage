@@ -40,7 +40,7 @@
         <link href="css/style.css" rel="stylesheet" />
         <link href="css/vendors.min.css" rel="stylesheet" />
 
-        <link href="css/custom.css?v=20260904" rel="stylesheet" />
+        <link href="css/custom.css?v=20261217-3" rel="stylesheet" />
     </head>
 
     <body>
@@ -87,14 +87,14 @@
         </header>
 
         <main>
-            <div class="hero home-search full-height jarallax" data-jarallax data-speed="0.2">
+            <div class="hero villa-hero jarallax" data-jarallax data-speed="0.2">
                 <img
                     class="jarallax-img kenburns"
                     src="img/rooms/1.jpg"
                     alt="Heller Wohn- und Essbereich der Casa Sol Férias mit Blick ins Freie"
                 />
                 <div
-                    class="wrapper opacity-mask d-flex align-items-center justify-content-center animate_hero"
+                    class="wrapper opacity-mask d-flex flex-column animate_hero"
                     data-opacity-mask="rgba(0, 0, 0, 0.1)"
                 >
                     <div class="container">
@@ -102,19 +102,46 @@
                             <div class="col-lg-6 static">
                                 <div class="slide-text white">
                                     <small class="slide-animated one">Casa sol Férias</small>
-                                    <h2 class="slide-animated two">Private Residenz<br />im Herzen der Algarve</h2>
+                                    <h2 class="slide-animated two">Ihre private Ferienvilla in Carvoeiro</h2>
                                     <div class="info slide-animated three">
                                         <p>
-                                            Pool, Garten und mediterrane Ruhe – nahe der spektakulären Küste der
-                                            Algarve.
+                                            Beheizter Pool, Jacuzzi und mediterrane Ruhe – nahe der spektakulären Küste
+                                            der Algarve mit Meerblick von der oberen Terrasse.
                                         </p>
                                     </div>
                                     <div class="slide-animated three">
-                                        <a class="btn outline white mt-3" href="details.html">Mehr erfahren</a>
+                                        <div class="villa-season">
+                                            <i class="bi bi-calendar-range" aria-hidden="true"></i>
+                                            Nur noch für begrenzte Zeit buchbar
+                                        </div>
+                                        <div class="villa-actions">
+                                            <a class="btn" href="contact.html">Wunschzeitraum anfragen</a>
+                                            <a class="btn outline white" href="details.html">Mehr erfahren</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="villa-facts">
+                        <ul class="container" aria-label="Die Villa im Überblick">
+                            <li>
+                                <i class="bi bi-people" aria-hidden="true"></i>
+                                <strong>Bis zu 8 Gäste</strong>
+                            </li>
+                            <li>
+                                <i class="icon-hotel-double_bed_2" aria-hidden="true"></i>
+                                <div><strong>4 Schlafzimmer</strong><span>Große Doppelbetten</span></div>
+                            </li>
+                            <li>
+                                <i class="customicon-bath-tub" aria-hidden="true"></i>
+                                <div><strong>4 Badezimmer</strong><span>Davon 3 en suite</span></div>
+                            </li>
+                            <li>
+                                <i class="icon-hotel-swimming_pool" aria-hidden="true"></i>
+                                <div><strong>Privater Pool</strong><span>Beheizt</span></div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -149,7 +176,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="pinned-image pinned-image--medium">
+                <div class="pinned-image pinned-image--medium villa-wellness">
                     <div class="pinned-image__container" id="section_video">
                         <img
                             src="img/rooms/outdoor_night.jpeg"
@@ -158,10 +185,12 @@
                     </div>
                     <div class="pinned_over_content">
                         <div class="title white">
-                            <small data-cue="slideInUp" data-delay="200">Casa sol Férias</small>
-                            <h2 data-cue="slideInUp" data-delay="300">
-                                Genießen Sie ein außergewöhnliches Gefühl der Entspannung
-                            </h2>
+                            <small data-cue="slideInUp" data-delay="200">Exklusiv für unsere Gäste</small>
+                            <h2 data-cue="slideInUp" data-delay="300">Zeit für sich. Zeit zu zweit.</h2>
+                            <p data-cue="slideInUp" data-delay="400">
+                                <strong>Zwei Massagen inklusive</strong>
+                                Pro gebuchter Woche erhalten zwei Gäste jeweils eine Massage à 30 Minuten.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -209,12 +238,23 @@
                     <p class="text-end"><a href="details.html" class="btn outline mt-2">Mehr sehen</a></p>
                 </div>
 
-                <section class="text-center add_bottom_90" aria-labelledby="stay-inquiry-title">
+                <section
+                    class="col-lg-8 col-xl-7 mx-auto text-center add_bottom_90"
+                    aria-labelledby="stay-inquiry-title"
+                >
                     <div class="title">
-                        <h2 id="stay-inquiry-title">Sie planen bereits Ihren Aufenthalt?</h2>
+                        <small>Casa Sol Férias</small>
+                        <h2 id="stay-inquiry-title">Ihre Auszeit hat Saison.</h2>
                     </div>
-                    <p>Prüfen Sie Ihren Wunschzeitraum und fragen Sie Ihr persönliches Angebot an.</p>
-                    <a href="contact.html" class="btn">Verfügbarkeit &amp; Preis anfragen</a>
+                    <p class="mb-4">
+                        Die Casa Sol Férias ist nur für begrenzte Zeit im Jahr buchbar. Fragen Sie Ihren Wunschzeitraum
+                        frühzeitig an.
+                    </p>
+                    <a href="contact.html" class="btn">Jetzt Verfügbarkeit prüfen</a>
+                    <small class="d-block mt-3">
+                        Direkt bei den Eigentümern <span class="d-none d-sm-inline">·</span>
+                        <span class="d-block d-sm-inline">Unverbindlich anfragen</span>
+                    </small>
                 </section>
 
                 <div class="title text-center mb-5">
@@ -255,7 +295,7 @@
                     </div>
                 </div>
             </div>
-
+            <!--
             <div class="marquee">
                 <div class="track">
                     <div class="content">
@@ -265,9 +305,9 @@
                     </div>
                 </div>
             </div>
-
+-->
             <div class="bg_white">
-                <div class="container margin_120_95">
+                <div class="container">
                     <div>
                         <div class="row justify-content-between">
                             <div class="col-lg-5 fixed_title">
@@ -337,15 +377,15 @@
                             </div>
                         </div>
                     </div>
-                    <!--
+
                     <hr class="more_margin" />
                     <div class="row justify-content-between margin_60_0">
                         <div class="col-lg-4">
                             <div class="title">
-                                <small>Casa sol Férias Faq</small>
+                                <small>Casa Sol Férias</small>
                                 <h3>Häufig gestellte Fragen</h3>
                             </div>
-                            <p>Ist Ihre Frage nicht in der Liste aufgeführt? Teilen Sie uns Ihre Fragen mit.</p>
+                            <p>Sie haben noch Fragen zu Ihrer Buchung? Wir helfen Ihnen gerne persönlich weiter.</p>
                             <p>
                                 <a href="contact.html" class="animated_link"
                                     ><strong>Kontaktieren Sie uns <i class="bi bi-arrow-right"></i></strong
@@ -353,114 +393,256 @@
                             </p>
                         </div>
                         <div class="col-lg-7">
-                            <div role="tablist" class="mb-5 accordion" id="faq">
+                            <div class="mb-5 accordion" id="faq">
                                 <div class="card">
-                                    <div class="card-header" role="tab">
+                                    <div class="card-header">
                                         <h5 class="mb-0">
                                             <a
                                                 class="collapsed"
                                                 data-bs-toggle="collapse"
-                                                href="#collapseOne_product"
+                                                href="#faq-mindestaufenthalt"
                                                 aria-expanded="false"
                                             >
-                                                <i class="indicator bi-plus-lg"></i>Stornierung
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Wie lange ist der Mindestaufenthalt?
                                             </a>
                                         </h5>
                                     </div>
-                                    <div
-                                        id="collapseOne_product"
-                                        class="collapse"
-                                        role="tabpanel"
-                                        data-bs-parent="#faq"
-                                    >
+                                    <div id="faq-mindestaufenthalt" class="collapse" data-bs-parent="#faq">
+                                        <div class="card-body">
+                                            <p>Der Mindestaufenthalt beträgt 7 Tage.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <a
+                                                class="collapsed"
+                                                data-bs-toggle="collapse"
+                                                href="#faq-anreise"
+                                                aria-expanded="false"
+                                            >
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Wann kann ich an- und abreisen?
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="faq-anreise" class="collapse" data-bs-parent="#faq">
                                         <div class="card-body">
                                             <p>
-                                                Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
-                                                nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo.
-                                                Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth
-                                                nesciunt you probably haven't heard of them accusamus labore sustainable
-                                                VHS.
-                                            </p>
-                                            <p>
-                                                Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
-                                                terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
-                                                skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
-                                                Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
-                                                single-origin coffee nulla assumenda shoreditch et.
+                                                Die Anreise ist ab 13:00 Uhr möglich, die Abreise sollte bis 12:00 Uhr
+                                                erfolgen. Bitte beachten Sie, dass eine neue Anreise frühestens am Tag
+                                                nach der Abreise der vorherigen Gäste möglich ist.
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="card">
-                                    <div class="card-header" role="tab">
+                                    <div class="card-header">
                                         <h5 class="mb-0">
                                             <a
                                                 class="collapsed"
                                                 data-bs-toggle="collapse"
-                                                href="#collapseTwo_product"
+                                                href="#faq-zahlung"
                                                 aria-expanded="false"
                                             >
-                                                <i class="indicator bi-plus-lg"></i>Zahlung
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Wie erfolgt die Bezahlung?
                                             </a>
                                         </h5>
                                     </div>
-                                    <div
-                                        id="collapseTwo_product"
-                                        class="collapse"
-                                        role="tabpanel"
-                                        data-bs-parent="#faq"
-                                    >
+                                    <div id="faq-zahlung" class="collapse" data-bs-parent="#faq">
                                         <div class="card-body">
                                             <p>
-                                                Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
-                                                nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo.
-                                                Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth
-                                                nesciunt you probably haven't heard of them accusamus labore sustainable
-                                                VHS.
+                                                Die Bezahlung erfolgt per Banküberweisung. Nach der Buchungsbestätigung
+                                                erhalten Sie die Kontodaten und die Zahlungsmodalitäten.
                                             </p>
                                             <p>
-                                                Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
-                                                terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
-                                                skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
-                                                Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
-                                                single-origin coffee nulla assumenda shoreditch et.
+                                                Mit der Buchungsbestätigung wird eine Anzahlung in Höhe von 25 % des
+                                                vereinbarten Mietpreises fällig. Die verbleibenden 75 % sind spätestens
+                                                30 Tage vor der Anreise zu entrichten.
+                                            </p>
+
+                                            <p>
+                                                Bei Buchungen, die weniger als 30 Tage vor der Anreise erfolgen, ist der
+                                                gesamte Mietpreis unmittelbar nach der Buchungsbestätigung zu zahlen.
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="card">
-                                    <div class="card-header" role="tab">
+                                    <div class="card-header">
                                         <h5 class="mb-0">
                                             <a
                                                 class="collapsed"
                                                 data-bs-toggle="collapse"
-                                                href="#collapseThree_product"
+                                                href="#faq-stornierung"
                                                 aria-expanded="false"
                                             >
-                                                <i class="indicator bi-plus-lg"></i>Check In / Out
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Welche Stornierungsbedingungen gelten?
                                             </a>
                                         </h5>
                                     </div>
-                                    <div
-                                        id="collapseThree_product"
-                                        class="collapse"
-                                        role="tabpanel"
-                                        data-bs-parent="#faq"
-                                    >
+                                    <div id="faq-stornierung" class="collapse" data-bs-parent="#faq">
                                         <div class="card-body">
                                             <p>
-                                                Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
-                                                nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo.
-                                                Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth
-                                                nesciunt you probably haven't heard of them accusamus labore sustainable
-                                                VHS.
+                                                Wir wissen, dass sich Reisepläne ändern können. Daher bieten wir Ihnen
+                                                folgende Stornierungsbedingungen an:
+                                            </p>
+
+                                            <ul>
+                                                <li>
+                                                    <strong>60 Tage oder mehr vor Anreise:</strong>
+                                                    100 % Erstattung des Mietpreises.
+                                                </li>
+                                                <li>
+                                                    <strong>30 bis 59 Tage vor Anreise:</strong>
+                                                    50 % Erstattung des Mietpreises.
+                                                </li>
+                                                <li>
+                                                    <strong>Weniger als 30 Tage vor Anreise:</strong>
+                                                    Keine Erstattung des Mietpreises.
+                                                </li>
+                                            </ul>
+
+                                            <p>
+                                                Maßgeblich ist der Zeitpunkt des Eingangs Ihrer Stornierung per E-Mail.
+                                                Bereits geleistete Zahlungen werden mit den anfallenden Stornokosten
+                                                verrechnet.
+                                            </p>
+
+                                            <p>
+                                                Sollte eine anderweitige Vermietung des stornierten Zeitraums möglich
+                                                sein, werden die Stornokosten entsprechend reduziert. Eine bereits
+                                                geleistete Schadenskaution wird vollständig zurückerstattet.
+                                            </p>
+
+                                            <p>
+                                                Wir empfehlen Ihnen den Abschluss einer Reiserücktrittsversicherung, um
+                                                sich gegen unvorhergesehene Ereignisse abzusichern.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <a
+                                                class="collapsed"
+                                                data-bs-toggle="collapse"
+                                                href="#faq-kaution"
+                                                aria-expanded="false"
+                                            >
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Wird eine Kaution erhoben?
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="faq-kaution" class="collapse" data-bs-parent="#faq">
+                                        <div class="card-body">
+                                            <p>
+                                                Zur Absicherung möglicher Schäden am Ferienhaus oder dessen Ausstattung
+                                                erheben wir eine rückerstattbare Schadenskaution in Höhe von
+                                                <strong>1.500 € pro Aufenthalt</strong>.
+                                            </p>
+
+                                            <p>
+                                                Die Kaution ist zusammen mit der Restzahlung spätestens 30 Tage vor
+                                                Anreise zu entrichten. Nach Ihrer Abreise und erfolgter Überprüfung des
+                                                Ferienhauses wird die Kaution innerhalb von sieben Tagen
+                                                zurückerstattet, sofern keine vom Gast zu vertretenden Schäden
+                                                festgestellt wurden.
+                                            </p>
+
+                                            <p>
+                                                Sollten Schäden entstanden sein, werden die nachgewiesenen Kosten mit
+                                                der Kaution verrechnet.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <a
+                                                class="collapsed"
+                                                data-bs-toggle="collapse"
+                                                href="#faq-inklusivleistungen"
+                                                aria-expanded="false"
+                                            >
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Welche Leistungen sind im Mietpreis enthalten?
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="faq-inklusivleistungen" class="collapse" data-bs-parent="#faq">
+                                        <div class="card-body">
+                                            <p>
+                                                Im Mietpreis enthalten sind die Poolheizung, die Nutzung des Jacuzzis,
+                                                die Endreinigung sowie Bettwäsche, Handtücher und Pooltücher.
                                             </p>
                                             <p>
-                                                Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
-                                                terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
-                                                skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
-                                                Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
-                                                single-origin coffee nulla assumenda shoreditch et.
+                                                Darüber hinaus genießen zwei Gäste pro gebuchter Woche jeweils eine
+                                                30‑minütige Massage am Pool. Bei einem Aufenthalt von 14 Nächten ist
+                                                zusätzlich eine Zwischenreinigung inklusive.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <a
+                                                class="collapsed"
+                                                data-bs-toggle="collapse"
+                                                href="#faq-betreuung"
+                                                aria-expanded="false"
+                                            >
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Steht mir während meines Aufenthalts ein Ansprechpartner vor Ort zur
+                                                Verfügung?
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="faq-betreuung" class="collapse" data-bs-parent="#faq">
+                                        <div class="card-body">
+                                            <p>
+                                                Ja, während Ihres Aufenthalts steht Ihnen unsere Hausverwalterung vor
+                                                Ort als persönliche Ansprechpartnerin zur Verfügung. Sie ist bei Fragen
+                                                oder Anliegen telefonisch erreichbar. Ihre Kontaktdaten erhalten Sie bei
+                                                Ihrem Check-in. Unsere Ansprechpartnerin empfängt Sie persönlich, zeigt
+                                                Ihnen die Villa und steht Ihnen während Ihres Aufenthalts bei Fragen zur
+                                                Seite. Diese Betreuung ist im Mietpreis enthalten.
+                                            </p>
+                                            <p>
+                                                Sollte einmal etwas nicht funktionieren, kann sie in der Regel
+                                                kurzfristig vor Ort sein.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <a
+                                                class="collapsed"
+                                                data-bs-toggle="collapse"
+                                                href="#faq-zusatzleistungen"
+                                                aria-expanded="false"
+                                            >
+                                                <i class="indicator bi-plus-lg" aria-hidden="true"></i>
+                                                Welche zusätzlichen Leistungen kann ich buchen?
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="faq-zusatzleistungen" class="collapse" data-bs-parent="#faq">
+                                        <div class="card-body">
+                                            <p>
+                                                Auf Anfrage organisieren wir für Sie gerne einen privaten Koch,
+                                                zusätzliche oder längere Massagen sowie weitere Reinigungen der Villa.
+                                                Diese Leistungen können Sie gegen Aufpreis buchen.
                                             </p>
                                         </div>
                                     </div>
@@ -468,7 +650,7 @@
                             </div>
                         </div>
                     </div>
-                --></div>
+                </div>
             </div>
         </main>
 
