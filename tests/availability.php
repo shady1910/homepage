@@ -26,18 +26,26 @@ try {
     foreach ([
         ['B', '2026-09-10', '2026-09-15', true],
         ['C', '2026-09-18', '2026-09-23', false],
-        ['D', '2026-09-27', '2026-10-03', true],
-        ['E', '2026-09-15', '2026-09-20', true],
-        ['F', '2026-09-19', '2026-09-20', true],
+        ['D', '2026-09-27', '2026-10-03', false],
+        ['E', '2026-09-15', '2026-09-20', false],
+        ['F', '2026-09-19', '2026-09-20', false],
         ['G', '2026-09-26', '2026-09-27', false],
     ] as [$label, $from, $to, $free]) {
         check(!Availability::overlaps(Availability::period($from, $to, true), $existing) === $free, $label . ': interval rule');
     }
     $id = $store->add('2098-10-01', '2098-10-08');
     rejected(fn () => $store->add('2098-10-07', '2098-10-10'), 'I: reject overlap');
-    $store->add('2098-10-08', '2098-10-15');
-    check(count($store->read()) === 2, 'J: adjacent bookings');
-    check(!$store->isAvailable('2098-10-07', '2098-10-08'), 'server rejects occupied night');
+    check(!$store->isAvailable('2098-10-08', '2098-10-15'), 'departure day is blocked');
+    check(!$store->isAvailable('2098-09-29', '2098-10-01'), 'arrival day is blocked');
+    check($store->isAvailable('2098-10-09', '2098-10-15'), 'next day is available');
+    $store->add('2098-10-09', '2098-10-15');
+    check(count($store->read()) === 2, 'J: next-day arrival accepted');
+    $legacy = $store->read();
+    $legacy[1]['from'] = '2098-10-08';
+    file_put_contents($file, json_encode($legacy, JSON_THROW_ON_ERROR));
+    check($store->read() === $legacy, 'legacy changeovers remain readable');
+    $legacy[1]['from'] = '2098-10-07';
+    rejected(fn () => Availability::normalize($legacy), 'overlapping stored bookings rejected');
     $store->initialize();
     check(count($store->read()) === 2, 'initialization preserves existing data');
     $store->delete($id);

@@ -8,11 +8,14 @@ Admin → `../storage/availability.json` → `/api/availability.php` → Kalende
 Eine Anfrage speichert **keine** Belegung. Erst nach manueller Bestätigung trägt
 der Vermieter den Zeitraum unter `/admin/` ein.
 
-Alle PHP-Aufrufer verwenden `includes/availability.php`. Die Regel lautet überall
-`newStart < existingEnd && newEnd > existingStart`: Anreise inklusive, Abreise
-exklusive. Eine Abreise am 20. ist auch dann möglich, wenn die nächste Belegung
-am 20. beginnt. Im Kalender sind belegte Nächte schraffiert und durchgestrichen;
-der Beginn einer Belegung ist nach Auswahl einer früheren Anreise als Abreise wählbar.
+Der Kalender und `includes/availability.php` prüfen neue Anfragen und Belegungen mit
+`newStart <= existingEnd && newEnd >= existingStart`. Anreise- und Abreisetag
+sind beide gesperrt. Bei einer Belegung vom 15. bis 20. August ist die vorherige
+Abreise spätestens am 14. August und die nächste Anreise frühestens am 21. August
+möglich. Der Kalender schraffiert alle belegten Tage und streicht sie durch.
+
+Bereits gespeicherte Belegungen mit einem gemeinsamen Wechseltag bleiben lesbar.
+Dieser Tag bleibt gesperrt. Neue Belegungen dürfen keinen Tag gemeinsam haben.
 
 Datumswerte sind strikt `YYYY-MM-DD`. „Heute“ wird ausschließlich für diese
 Funktion mit `Europe/Lisbon` bestimmt, passend zu Carvoeiro. Die globale PHP-Zeitzone
@@ -220,19 +223,20 @@ Die PHP-Tests verwenden temporäre eigene Daten. Die Integrationstests kopieren 
 betroffenen PHP-Dateien in einen isolierten Testbaum und ersetzen dort den Mailer
 durch eine Attrappe ohne Netzwerkzugriff. Die reale Konfiguration wird nicht verändert.
 
-Ausgeführt unter Windows + Docker Desktop, PHP 8.3.33:
+Erwartetes Verhalten der Verfügbarkeitsprüfung und Ergebnisse der bisherigen Tests
+unter Windows mit Docker Desktop und PHP 8.3.33
 
 | Test | Ergebnis |
 | --- | --- |
 | A: keine Belegungen | PHP und Browser bestanden |
 | B: Zeitraum vor Belegung | PHP und Browser bestanden |
 | C: Überschneidung / belegten Zeitraum überspringen | PHP und Browser gesperrt |
-| D: Anreise am Abreisetag | PHP und Browser erlaubt |
-| E/F: Abreise am Beginn der nächsten Belegung | PHP und Browser erlaubt |
-| G: letzte belegte Nacht als Anreise | PHP und Browser gesperrt |
+| D: Anreise am Abreisetag | PHP und Browser gesperrt |
+| E/F: Abreise am Beginn der nächsten Belegung | PHP und Browser gesperrt |
+| G: Anreise am Tag vor der Abreise der vorherigen Gäste | PHP und Browser gesperrt |
 | H: manipulierter direkter POST | HTTP 409, kein PHPMailer geladen |
 | I: Admin-Überschneidung | HTTP 409, keine Speicherung |
-| J: angrenzende Admin-Belegungen | erfolgreich gespeichert |
+| J: Anreise am Abreisetag und am Folgetag | am Abreisetag HTTP 409, am Folgetag erfolgreich gespeichert |
 | K: Admin ohne Login | nur Login, keine Verwaltungsdaten oder Schreibaktionen |
 | L: fehlendes/falsches CSRF | HTTP 403 für Hinzufügen, Löschen, Logout |
 | M: API-Ausfall | Kalender deaktiviert; erneutes Laden funktioniert |

@@ -150,7 +150,7 @@ $csrf = $sessionReady ? escape($_SESSION['csrf'] ?? '') : '';
         <?php if ($bookings !== null): ?>
         <section class="admin-card">
             <h2>Neue Belegung</h2>
-            <p id="periodHelp">Die Anreise zählt als belegte Nacht, die Abreise nicht. Direkt anschließende Aufenthalte sind möglich.</p>
+            <p id="periodHelp">Anreise- und Abreisetag sind beide gesperrt. Die nächste Anreise ist ab dem Folgetag möglich.</p>
             <form method="post" aria-describedby="periodHelp">
                 <input type="hidden" name="action" value="add" />
                 <input type="hidden" name="csrf" value="<?= $csrf ?>" />
@@ -167,7 +167,7 @@ $csrf = $sessionReady ? escape($_SESSION['csrf'] ?? '') : '';
             <ul class="booking-list">
                 <?php foreach ($bookings as $booking): $label = Availability::date($booking['from'])->format('d.m.Y') . ' – ' . Availability::date($booking['to'])->format('d.m.Y'); ?>
                 <li>
-                    <div><strong><?= escape($label) ?></strong><br /><small>Anreise – Abreise<?= $booking['to'] <= Availability::today() ? ' · vergangen' : '' ?></small></div>
+                    <div><strong><?= escape($label) ?></strong><br /><small>Anreise – Abreise<?= $booking['to'] < Availability::today() ? ' · vergangen' : '' ?></small></div>
                     <form method="post">
                         <input type="hidden" name="action" value="delete" />
                         <input type="hidden" name="csrf" value="<?= $csrf ?>" />

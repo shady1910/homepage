@@ -20,13 +20,12 @@
     const date = new Date(`${value}T12:00:00`);
     return !Number.isNaN(date.getTime()) && iso(date) === value ? date : null;
   };
-  const overlaps = (from, to, row) => from < row.to && to > row.from;
-  const occupied = (day) => bookings.some((row) => row.from <= day && day < row.to);
+  const overlaps = (from, to, row) => from <= row.to && to >= row.from;
+  const occupied = (day) => bookings.some((row) => overlaps(day, day, row));
   const validRange = (from, to) => from >= today && from < to && !bookings.some((row) => overlaps(from, to, row));
   const disabled = (date) => {
     const day = iso(date);
     if (!ready || day < today) return true;
-    // A booking's first night can be the preceding guest's departure day.
     if (pendingStart) return day !== pendingStart && !validRange(pendingStart, day);
     return occupied(day);
   };
@@ -39,12 +38,10 @@
   const describeDay = (_dates, _text, instance, day) => {
     const value = iso(day.dateObj);
     const blocked = occupied(value);
-    const departureOnly = blocked && pendingStart && validRange(pendingStart, value);
     const selectedDeparture = departure.value === value;
     day.classList.toggle('occupied-night', blocked);
-    day.classList.toggle('departure-only', Boolean(departureOnly));
     day.classList.toggle('selected-departure', selectedDeparture);
-    const label = selectedDeparture ? 'ausgewählte Abreise' + (blocked ? '; Nacht belegt' : '') : value < today ? 'vergangen' : departureOnly ? 'nur als Abreise verfügbar; Nacht belegt' : blocked ? 'belegt' : 'verfügbar';
+    const label = selectedDeparture ? 'ausgewählte Abreise' : value < today ? 'vergangen' : blocked ? 'belegt' : 'verfügbar';
     day.setAttribute('aria-label', `${instance.formatDate(day.dateObj, 'd. F Y')}, ${label}`);
     day.setAttribute('aria-disabled', String(day.classList.contains('flatpickr-disabled')));
     day.title = label;

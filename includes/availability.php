@@ -7,7 +7,7 @@ namespace CasaSol;
 final class InvalidPeriod extends \InvalidArgumentException {}
 final class OccupiedPeriod extends \RuntimeException {}
 
-/** All dates describe nights in Carvoeiro: arrival inclusive, departure exclusive. */
+/** Bookings block every calendar day in Carvoeiro, including arrival and departure. */
 final class Availability
 {
     public function __construct(private readonly string $file = __DIR__ . '/../../storage/availability.json') {}
@@ -42,7 +42,7 @@ final class Availability
 
     public static function overlaps(array $a, array $b): bool
     {
-        return $a['from'] < $b['to'] && $a['to'] > $b['from'];
+        return $a['from'] <= $b['to'] && $a['to'] >= $b['from'];
     }
 
     public static function normalize(mixed $rows): array
@@ -62,7 +62,8 @@ final class Availability
         }
         usort($rows, static fn (array $a, array $b): int => strcmp($a['from'], $b['from']));
         for ($i = 1; $i < count($rows); $i++) {
-            if (self::overlaps($rows[$i - 1], $rows[$i])) {
+            // Legacy bookings may share a changeover day. New bookings must pass overlaps() in add().
+            if ($rows[$i]['from'] < $rows[$i - 1]['to']) {
                 throw new \RuntimeException('Overlapping availability records.');
             }
         }

@@ -184,8 +184,9 @@
                                 <input type="hidden" name="arrival" id="arrival" />
                                 <input type="hidden" name="departure" id="departure" />
                                 <p id="calendarHelp" class="calendar-help">
-                                    Wählen Sie Anreise und Abreise. Der Abreisetag zählt nicht als belegte Nacht.
-                                    Belegte Nächte sind schraffiert und durchgestrichen.
+                                    Wählen Sie Anreise und Abreise. Belegte Tage sind schraffiert und durchgestrichen.
+                                    Eine neue Anreise ist frühestens am Tag nach der Abreise der vorherigen Gäste
+                                    möglich.
                                 </p>
                                 <ul class="calendar-legend" aria-label="Kalenderlegende">
                                     <li><span aria-hidden="true">○</span> Verfügbar</li>
@@ -240,7 +241,7 @@
                                             placeholder=""
                                             required
                                         />
-                                        <label for="number_kids">Anzahl Kinder</label>
+                                        <label for="number_kids">Anzahl Kinder (unter 18 Jahre)</label>
                                     </div>
                                 </div>
                             </div>
@@ -362,7 +363,7 @@
         <!-- COMMON SCRIPTS -->
         <script src="assets/flatpickr/flatpickr.min.js" defer></script>
         <script src="assets/flatpickr/de.js" defer></script>
-        <script src="js/availability-calendar.js" defer></script>
+        <script src="js/availability-calendar.js?v=20261223" defer></script>
         <script src="js/contact-form.js" defer></script>
         <script src="js/common_functions.js?v=20260819"></script>
     </body>
